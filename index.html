@@ -25,6 +25,7 @@
            role="img"
            aria-label="Drawing canvas. Use a mouse or touch to draw a face using white lines on a black background. Sketch eyebrows, eyes, a nose, and a mouth as simple outlines.">
       </div>
+      <h2 id="ageReadout" role="status">Estimated age: </h2>
             <iframe id="faceTracker"
               src="face-tracker.html"
               title="Isolated face landmark tracker"
@@ -32,6 +33,8 @@
               aria-hidden="true"
               style="display:none"
               tabindex="-1"></iframe>
+            <iframe id="ageFrame" src="age.html" title="Age estimator"
+        aria-hidden="true" style="display:none" tabindex="-1"></iframe>
       <img id="output"
            src="./assets/blank.png"
            alt="The AI-generated face output will appear here after clicking Transfer."
