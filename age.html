@@ -30,6 +30,12 @@
 
   window.addEventListener('message', function (event) {
     if (event.origin !== location.origin || event.source !== parent) return;
+
+    if (event.data && event.data.type === 'age-ping') {
+      if (ready) report('age-ready');
+      return;
+    }
+    
     if (!event.data || event.data.type !== 'age-image') return;
     if (!ready || busy) return;
 
