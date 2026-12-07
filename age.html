@@ -1,53 +1,65 @@
 <!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Age worker</title>
-    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
-  </head>
-  <body>
-    <script>
-      const MODEL_URL =
-        "https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/";
-      let ready = false;
-      let busy = false;
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Age estimator</title>
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+</head>
+<body>
+<script>
+  const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/model/';
 
-      async function load() {
-        await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
-        await faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL);
-        ready = true;
-        parent.postMessage({ type: "ready" }, "*");
+  let ready = false;
+  let busy = false;
+
+  function report(type, details = {}) {
+    parent.postMessage({ type, ...details }, location.origin);
+  }
+
+  async function load() {
+    try {
+      await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+      await faceapi.nets.ageGenderNet.loadFromUri(MODEL_URL);
+      ready = true;
+      report('age-ready');
+    } catch (error) {
+      report('age-error', { message: error.message || String(error) });
+    }
+  }
+  load();
+
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || event.source !== parent) return;
+    if (!event.data || event.data.type !== 'age-image') return;
+    if (!ready || busy) return;
+
+    busy = true;
+
+    const img = new Image();
+
+    img.onload = async function () {
+      try {
+        const result = await faceapi
+          .detectSingleFace(
+            img,
+            new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.3 })
+          )
+          .withAgeAndGender();
+
+        report('age-result', { age: result ? result.age : null });
+      } catch (error) {
+        report('age-error', { message: error.message || String(error) });
+      } finally {
+        busy = false;
       }
-      load();
+    };
 
-      // Listen for pictures sent from the main page
-      window.addEventListener("message", function (event) {
-        if (!event.data || event.data.type !== "image") return;
-        if (!ready || busy) return;
-        busy = true;
+    img.onerror = function () {
+      busy = false;
+    };
 
-        const img = new Image();
-        img.onload = async function () {
-          const result = await faceapi
-            .detectSingleFace(
-              img,
-              new faceapi.TinyFaceDetectorOptions({
-                inputSize: 224,
-                scoreThreshold: 0.3,
-              }),
-            )
-            .withAgeAndGender();
-          parent.postMessage(
-            { type: "age", age: result ? result.age : null },
-            "*",
-          );
-          busy = false;
-        };
-        img.onerror = function () {
-          busy = false;
-        };
-        img.src = event.data.data;
-      });
-    </script>
-  </body>
+    img.src = event.data.src;
+  });
+</script>
+</body>
 </html>
