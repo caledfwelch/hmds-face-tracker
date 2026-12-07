@@ -274,6 +274,14 @@ function setup() {
   // ── LOAD PIX2PIX ──
 
   pix2pix = ml5.pix2pix(MODEL_PATH, modelLoaded);
+
+  const pingAge = setInterval(function() {
+    if (ageReady) { clearInterval(pingAge); return; }
+    ageFrame.elt.contentWindow.postMessage(
+      { type: 'age-ping' },
+      window.location.origin
+    );
+  }, 500);
 }
 
 // ═══════════════════════════════════════════════════════════════════
