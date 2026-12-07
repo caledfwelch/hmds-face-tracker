@@ -51,6 +51,12 @@ let cameraReady = false;
 let busy = false;
 let lastRun = 0;
 
+let ageFrame;
+let ageReadout;
+let ageReady = false;
+let recentAges = [];
+const AGE_WINDOW = 8; // avg past 8 readings
+
 // ═══════════════════════════════════════════════════════════════════
 // FACE FEATURES
 // ═══════════════════════════════════════════════════════════════════
@@ -182,6 +188,32 @@ function setup() {
 
   output = select('#output');
   statusMsg = select('#status');
+
+  ageFrame = select('#ageFrame');
+  ageReadout = select('#ageReadout');
+  
+  window.addEventListener('message', function(event) {
+    if (event.origin !== window.location.origin) return;
+    if (event.source !== ageFrame.elt.contentWindow) return;
+    const data = event.data;
+    if (!data) return;
+  
+    if (data.type === 'age-ready') {
+      ageReady = true;
+    } else if (data.type === 'age-result') {
+      if (data.age === null) {
+        recentAges = [];
+        ageReadout.html('Estimated age: (no face found in output)');
+        return;
+      }
+      recentAges.push(data.age);
+      if (recentAges.length > AGE_WINDOW) recentAges.shift();
+      const avg = recentAges.reduce((a, b) => a + b, 0) / recentAges.length;
+      ageReadout.html('Estimated age: ' + Math.round(avg));
+    } else if (data.type === 'age-error') {
+      console.error('Age estimation failed:', data.message);
+    }
+  });
 
   output.elt.style.maxWidth = '100%';
   output.elt.style.height = 'auto';
@@ -519,6 +551,18 @@ function updateStatus() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+// HELPER
+// ═══════════════════════════════════════════════════════════════════
+
+function sendToAge(src) {
+  if (!ageReady) return;
+  ageFrame.elt.contentWindow.postMessage(
+    { type: 'age-image', src: src },
+    window.location.origin
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════
 // CLEAR CANVAS
 // ═══════════════════════════════════════════════════════════════════
 
@@ -572,6 +616,8 @@ async function transfer() {
   if (!result || !result.src) {
     throw new Error('The model returned no image.');
   }
+
+  sendToAge(result.src);
 
   // Load generated image
 
