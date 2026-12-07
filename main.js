@@ -9,7 +9,7 @@ const MODEL_PATH = 'assets/model.pict';
 // 'features'  = simplified eyebrows, eyes, nose and mouth
 // 'keypoints' = all original FaceMesh keypoints
 
-const FACE_RENDER_MODE = 'keypoints';
+const FACE_RENDER_MODE = 'features';
 
 const SIZE = 256;
 const OUTPUT_SIZE = 512;
