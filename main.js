@@ -68,7 +68,8 @@ const FEATURES = [
   { parts: ['leftEyeUpper0', 'leftEyeLower0'], closed: true },
   { parts: ['rightEyeUpper0', 'rightEyeLower0'], closed: true },
   { parts: ['noseLeftCorner', 'noseBottom', 'noseRightCorner'], closed: false },
-  { parts: ['lipsUpperOuter', 'lipsLowerOuter'], closed: true }
+  { parts: ['lipsUpperOuter', 'lipsLowerOuter'], closed: true },
+  { parts: ['jawline'], closed: false }
 ];
 
 // ═══════════════════════════════════════════════════════════════════
