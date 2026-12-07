@@ -62,12 +62,13 @@ const AGE_WINDOW = 8; // avg past 8 readings
 // ═══════════════════════════════════════════════════════════════════
 
 const FEATURES = [
+  { parts: ['silhouette'], closed: true },
   { parts: ['leftEyebrowUpper'], closed: false },
   { parts: ['rightEyebrowUpper'], closed: false },
   { parts: ['leftEyeUpper0', 'leftEyeLower0'], closed: true },
   { parts: ['rightEyeUpper0', 'rightEyeLower0'], closed: true },
   { parts: ['noseLeftCorner', 'noseBottom', 'noseRightCorner'], closed: false },
-  { parts: ['lipsUpperInner', 'lipsLowerInner'], closed: true }
+  { parts: ['lipsUpperOuter', 'lipsLowerOuter'], closed: true }
 ];
 
 // ═══════════════════════════════════════════════════════════════════
