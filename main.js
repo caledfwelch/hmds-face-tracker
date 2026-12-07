@@ -445,6 +445,11 @@ function drawFeatureLandmarks(face) {
 
   const a = face.annotations;
 
+  const ann = {
+    ...a,
+    jawline: (a.silhouette || []).slice(8, 29)   // ear → chin → ear
+  };
+
   if (!a || videoWidth === 0 || videoHeight === 0) return;
 
   stroke(255);
@@ -493,9 +498,9 @@ function drawFeatureLandmarks(face) {
 
     feature.parts.forEach(function(name, i) {
 
-      if (!a[name]) return;
+      if (!ann[name]) return;
 
-      let group = [...a[name]];
+      let group = [...ann[name]];
 
       if (i % 2) group.reverse();
 
