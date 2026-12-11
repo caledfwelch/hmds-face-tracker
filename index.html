@@ -8,6 +8,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pix2Pix web demo</title>
   <link rel="icon" href="data:,">
 
@@ -19,47 +20,85 @@
 
 <body>
 
+  <header class="topbar">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand">Brand name</span>
+  </header>
+
   <!-- ═════════ INTRO SCREEN ═════════ -->
   <section id="intro" aria-labelledby="introTitle">
     <h1 id="introTitle">Title goes here</h1>
     <p>Brief intro text goes here. Describe what this project is, how it was made, and what the visitor should expect.</p>
-    <p>Add a second paragraph if you need one, for example a note that the camera will be used and no images are stored.</p>
+    <p>Add a second paragraph if you need one, for example a note that the camera is used for tracking and no images are stored.</p>
     <button id="startBtn">Start</button>
   </section>
 
   <!-- ═════════ MAIN EXPERIENCE ═════════ -->
   <main id="experience" hidden>
-    <p id="status" role="status" aria-live="polite">Loading Model... Please wait...</p>
 
-    <div id="app">
-      <div id="input"
-           role="img"
-           aria-label="Canvas showing facial landmark points tracked from the camera.">
+    <p id="status" role="status" aria-live="polite">Loading model... Please wait...</p>
+
+    <section id="verify" aria-label="Verification checks">
+      <div id="verifySegs" class="segs" aria-hidden="true">
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
+        <div class="seg"><span></span></div>
       </div>
-      <h2 id="ageReadout" role="status">Estimated age: ...</h2>
+      <div class="verify-head">
+        <h2 id="verifyTitle">Step 1 of 5</h2>
+        <div class="chips">
+          <span id="chipPose" class="chip">Pose</span>
+          <span id="chipAge" class="chip">Face recognised</span>
+        </div>
+      </div>
+      <p id="verifyHint" role="status" aria-live="polite">Look straight at the camera</p>
+      <div id="verifyDone" hidden>
+        <p id="verifyDoneText">Verified.</p>
+        <button id="verifyAgain" class="ghost">Verify again</button>
+      </div>
+    </section>
 
-      <!-- No src here: main page sets it when Start is clicked, so the camera prompt appears at that moment -->
-      <iframe id="faceTracker"
-              title="Isolated face landmark tracker"
-              allow="camera"
-              aria-hidden="true"
-              style="display:none"
-              tabindex="-1"></iframe>
+    <div id="app" class="panels">
 
-      <iframe id="ageFrame"
-              src="age.html"
-              title="Age estimator"
-              aria-hidden="true"
-              style="display:none"
-              tabindex="-1"></iframe>
+      <figure class="panel">
+        <figcaption>Your landmarks</figcaption>
+        <div id="input"
+             role="img"
+             aria-label="Canvas showing facial landmark points tracked from the camera.">
+        </div>
+      </figure>
 
-      <img id="output"
-           src="./assets/blank.png"
-           alt="The AI-generated face output will appear here once a face is tracked."
-           aria-live="polite">
+      <figure class="panel">
+        <figcaption>Generated face</figcaption>
+        <img id="output"
+             src="./assets/blank.png"
+             alt="The AI-generated face output will appear here once a face is tracked."
+             aria-live="polite">
+        <h2 id="ageReadout" role="status">Estimated age: ...</h2>
+      </figure>
+
     </div>
+
+    <!-- No src on the face tracker: it is set when Start is clicked so the camera prompt appears then -->
+    <iframe id="faceTracker"
+            title="Isolated face landmark tracker"
+            allow="camera"
+            aria-hidden="true"
+            style="display:none"
+            tabindex="-1"></iframe>
+
+    <iframe id="ageFrame"
+            src="age.html"
+            title="Age estimator"
+            aria-hidden="true"
+            style="display:none"
+            tabindex="-1"></iframe>
+
   </main>
 
+  <script src="./verify.js"></script>
   <script src="./main.js"></script>
 
   <script>
@@ -67,6 +106,7 @@
       document.getElementById('faceTracker').src = 'face-tracker.html';
       document.getElementById('intro').hidden = true;
       document.getElementById('experience').hidden = false;
+      VERIFY.start();
       window.scrollTo(0, 0);
     });
   </script>
