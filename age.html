@@ -41,6 +41,8 @@
 
     busy = true;
 
+    const id = event.data.id;
+
     const img = new Image();
 
     img.onload = async function () {
@@ -52,7 +54,7 @@
           )
           .withAgeAndGender();
 
-        report('age-result', { age: result ? result.age : null });
+        report('age-result', { age: result ? result.age : null, id: id });
       } catch (error) {
         report('age-error', { message: error.message || String(error) });
       } finally {
