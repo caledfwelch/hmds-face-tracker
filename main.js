@@ -203,6 +203,7 @@ function setup() {
     if (data.type === 'age-ready') {
       ageReady = true;
     } else if (data.type === 'age-result') {
+      VERIFY.onAge(data);
       if (data.age === null) {
         recentAges = [];
         ageReadout.html('Estimated age: (no face found in output)');
@@ -291,6 +292,8 @@ function setup() {
 // ═══════════════════════════════════════════════════════════════════
 
 function draw() {
+
+  VERIFY.update(predictions.length ? predictions[0] : null);
 
   drawLandmarks();
 
@@ -569,10 +572,10 @@ function updateStatus() {
 // HELPER
 // ═══════════════════════════════════════════════════════════════════
 
-function sendToAge(src) {
+function sendToAge(src, id) {
   if (!ageReady) return;
   ageFrame.elt.contentWindow.postMessage(
-    { type: 'age-image', src: src },
+    { type: 'age-image', src: src, id: id },
     window.location.origin
   );
 }
@@ -599,6 +602,8 @@ function clearCanvas() {
 // ═══════════════════════════════════════════════════════════════════
 
 async function transfer() {
+
+  const verifyTag = VERIFY.tag();
 
   // Copy tracked face drawing into the model canvas
 
@@ -632,7 +637,7 @@ async function transfer() {
     throw new Error('The model returned no image.');
   }
 
-  sendToAge(result.src);
+  sendToAge(result.src, verifyTag);
 
   // Load generated image
 
