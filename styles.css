@@ -65,3 +65,17 @@ canvas {
     display: inline-block;
 }
 
+#intro {
+    max-width: 640px;
+    margin: 15vh auto 0;
+    padding: 0 20px;
+}
+
+#intro h1 {
+    margin-bottom: 1rem;
+}
+
+#intro p {
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
