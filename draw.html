@@ -44,6 +44,7 @@
              src="./assets/blank.png"
              alt="The generated face will appear here after you press Generate."
              aria-live="polite">
+        <h2 id="ageReadout" role="status">Estimated age: ...</h2>
       </figure>
 
     </div>
@@ -55,6 +56,13 @@
       <a class="btn ghost" href="wall.html">View the wall</a>
     </div>
   </main>
+
+  <iframe id="ageFrame"
+          src="age.html"
+          title="Age estimator"
+          aria-hidden="true"
+          style="display:none"
+          tabindex="-1"></iframe>
 
   <script type="module">
     import { addFace } from './wall-db.js';
