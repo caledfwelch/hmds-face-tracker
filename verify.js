@@ -91,7 +91,8 @@ const VERIFY = (function () {
       chipAge: document.getElementById('chipAge'),
       done: document.getElementById('verifyDone'),
       doneText: document.getElementById('verifyDoneText'),
-      again: document.getElementById('verifyAgain')
+      again: document.getElementById('verifyAgain'),
+      secret: document.getElementById('secretRow')
     };
     if (els.again) els.again.addEventListener('click', reset);
   }
@@ -137,6 +138,7 @@ const VERIFY = (function () {
     els.chipAge.classList.toggle('ok', done || ageHits >= AGE_CONFIRMATIONS);
 
     els.done.hidden = !done;
+    if (els.secret) els.secret.hidden = !done;   // secret button only appears once verified
     if (done && ages.length) {
       const mean = ages.reduce(function (a, b) { return a + b; }, 0) / ages.length;
       setText(els.doneText, 'Verified. Estimated age of generated face: ' + Math.round(mean));
