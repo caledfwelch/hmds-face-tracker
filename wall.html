@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The wall</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body class="wall">
+
+  <header class="topbar">
+    <span class="mark" aria-hidden="true"></span>
+    <a class="brand" href="index.html">Brand name</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="draw.html">Draw a face</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="wall-head">
+      <div>
+        <h1 class="page-title">The wall</h1>
+        <p class="page-sub">Faces drawn by visitors. Hover over a face to see the drawing behind it.</p>
+      </div>
+      <a class="btn" href="draw.html">Draw your own</a>
+    </div>
+
+    <p id="wallStatus" role="status" aria-live="polite">Loading faces...</p>
+
+    <div id="wallGrid" class="wall-grid"></div>
+  </main>
+
+  <script type="module" src="./wall.js"></script>
+
+</body>
+
+</html>
