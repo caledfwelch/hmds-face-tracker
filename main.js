@@ -363,7 +363,7 @@ function drawLandmarks() {
   if (FACE_RENDER_MODE === 'keypoints') {
     drawOriginalKeypoints(face);
   } else {
-    drawFeatureLandmarks(face);
+    drawDlibStyleLandmarks(face);
   }
 }
 
