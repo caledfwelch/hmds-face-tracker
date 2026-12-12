@@ -73,7 +73,7 @@ button.ghost:hover { background: var(--blue-soft); }
 
 /* ── Intro ── */
 #intro {
-  max-width: 560px;
+  max-width: 800px;
   margin: 12vh auto 0;
   padding: 0 20px;
 }
