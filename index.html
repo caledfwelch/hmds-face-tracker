@@ -32,7 +32,7 @@
   <section id="intro" aria-labelledby="introTitle">
     <h1 id="introTitle">Digital Double</h1>
     <h2>Retaining The Right to Privacy on Social Media</h2>
-    <p>Many social media platforms are implementing AI age and identification verification technology to ensure its users are above a certain age.</p>
+    <p>Many social media platforms are implementing AI age and identification verification technology to ensure their users are above a certain age.</p>
     <p>One of the ways a social media platform can verify a user's identity is by having the user submit a video of them rotating their head. Using a pix2pix model trained on human faces, I've created a (rudimentary!) real-time face generator that attempts to bypass AI age detection technology.</p>
 
     <figure class="figure">
@@ -41,9 +41,10 @@
       <figcaption>Image via Meta: <a href="https://about.fb.com/news/2022/06/new-ways-to-verify-age-on-instagram/" target="_blank" rel="noopener noreferrer">about.fb.com/news/</a></figcaption>
     </figure>
     
-    <p>The webcam will track the movement of your head using 68 landmarks, then generate a face in the same position in real time to the right. A commonly used AI age detection software called "DeepFace" will try to detect the age of the face, just like how it would on social media.</p>
+    <p>The webcam will track the movement of your head using 68 landmarks, then generate a face in the same position in real time to the right. A commonly used AI face analysis model called face-api.js will try to detect the age of the generated face, just like how it would on social media.</p>
+    <p>When the camera activates, you'll be asked to look straight ahead, then to rotate your head right, up, left, and down. At each step, the age detection model will verify the pose and the age of the generated face.</p>
     <p>You can learn more about the project by clicking "About" in the top right.</p>
-    <button id="startBtn">Start</button>
+    <button id="startBtn">Start verification</button>
   </section>
 
   <!-- ═════════ MAIN EXPERIENCE ═════════ -->
@@ -63,7 +64,7 @@
         <h2 id="verifyTitle">Step 1 of 5</h2>
         <div class="chips">
           <span id="chipPose" class="chip">Pose</span>
-          <span id="chipAge" class="chip">Face recognised</span>
+          <span id="chipAge" class="chip">Face recognized</span>
         </div>
       </div>
       <p id="verifyHint" role="status" aria-live="polite">Look straight at the camera</p>
@@ -95,7 +96,7 @@
     </div>
 
     <p class="secret-row">
-      <a class="btn ghost secret" href="draw.html">super secret click me</a>
+      <a class="btn ghost secret" href="draw.html">pssst... click me</a>
     </p>
 
     <!-- No src on the face tracker: it is set when Start is clicked so the camera prompt appears then -->
