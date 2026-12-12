@@ -31,6 +31,13 @@ let lastY = 0;
 let modelReady = false;
 let busy = false;
 
+let ageFrame, ageReadout;
+let ageReady = false;
+let ageRequestId = 0;
+let ageWaiting = false;
+let ageTimer = null;
+let latestAge = null;     // estimated age of the generated face (number) or null
+
 let latestFace = null;    // JPEG data URL of the generated face, ready to add to the wall
 let latestSketch = null;  // PNG data URL of the drawing that produced it
 
@@ -134,6 +141,31 @@ function setup() {
   transferBtn = document.getElementById('transferBtn');
   clearBtn = document.getElementById('clearBtn');
   addBtn = document.getElementById('addBtn');
+  ageFrame = document.getElementById('ageFrame');
+  ageReadout = document.getElementById('ageReadout');
+
+  // Messages from the hidden age estimator page
+  window.addEventListener('message', function (event) {
+    if (event.origin !== window.location.origin) return;
+    if (event.source !== ageFrame.contentWindow) return;
+    const data = event.data;
+    if (!data) return;
+
+    if (data.type === 'age-ready') {
+      ageReady = true;
+    } else if (data.type === 'age-result') {
+      if (data.id === ageRequestId && ageWaiting) finishAge(data.age);
+    } else if (data.type === 'age-error') {
+      console.error('Age estimation failed:', data.message);
+      if (ageWaiting) finishAge(null);
+    }
+  });
+
+  // Keep asking until the age page answers, in case its first message was missed
+  const pingAge = setInterval(function () {
+    if (ageReady) { clearInterval(pingAge); return; }
+    ageFrame.contentWindow.postMessage({ type: 'age-ping' }, window.location.origin);
+  }, 500);
 
   clearBtn.addEventListener('click', clearCanvas);
   transferBtn.addEventListener('click', transfer);
@@ -208,6 +240,10 @@ function transfer() {
   busy = true;
   latestFace = null;
   latestSketch = null;
+  latestAge = null;
+  ageWaiting = false;
+  clearTimeout(ageTimer);
+  ageReadout.textContent = 'Estimated age: ...';
   setButtons();
   setStatus('Generating...');
   outputEl.alt = 'Generating a face from your drawing, please wait.';
@@ -226,6 +262,8 @@ function transfer() {
       setButtons();
       return;
     }
+
+    requestAge(result.src);   // raw model output, before dithering, reads best
 
     loadImage(result.src, function (p5img) {
       const tmp = createGraphics(DISPLAY, DISPLAY);
@@ -279,7 +317,7 @@ async function addToWall() {
   setStatus('Adding to the wall...');
 
   try {
-    await window.addFaceToWall({ face: latestFace, sketch: latestSketch });
+    await window.addFaceToWall({ face: latestFace, sketch: latestSketch, age: latestAge });
     latestFace = null;     // stops the same face being added twice
     latestSketch = null;
     setStatus('Added to the wall! Draw another, or open the wall to see it.');
@@ -302,5 +340,43 @@ function setStatus(text) {
 
 function setButtons() {
   transferBtn.disabled = !modelReady || busy;
-  addBtn.disabled = !latestFace || busy;
+  addBtn.disabled = !latestFace || busy || ageWaiting;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// AGE ESTIMATE
+// ═══════════════════════════════════════════════════════════════════
+
+function requestAge(src) {
+  ageRequestId++;
+  const id = ageRequestId;
+  latestAge = null;
+
+  if (!ageReady) {
+    ageReadout.textContent = 'Estimated age: unavailable';
+    return;
+  }
+
+  ageWaiting = true;
+  ageReadout.textContent = 'Estimated age: ...';
+
+  clearTimeout(ageTimer);
+  ageTimer = setTimeout(function () {
+    if (ageRequestId === id && ageWaiting) finishAge(null);
+  }, 8000);
+
+  ageFrame.contentWindow.postMessage(
+    { type: 'age-image', src: src, id: id },
+    window.location.origin
+  );
+}
+
+function finishAge(age) {
+  clearTimeout(ageTimer);
+  ageWaiting = false;
+  latestAge = (typeof age === 'number') ? Math.round(age) : null;
+  ageReadout.textContent = latestAge === null
+    ? 'Estimated age: no face found'
+    : 'Estimated age: ' + latestAge;
+  setButtons();
 }
