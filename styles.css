@@ -8,8 +8,6 @@
   --chip: #f1f4f7;
 }
 
-#input canvas { filter: contrast(110%) brightness(150%); }
-
 * { box-sizing: border-box; }
 
 body {
@@ -380,4 +378,19 @@ button.ghost:disabled:hover { background: #fff; }
   color: var(--blue-dark);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+/* ═══════════ About page ═══════════ */
+
+.nav a[aria-current="page"] { text-decoration: underline; }
+
+.prose h2 {
+  margin: 28px 0 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.prose p {
+  max-width: 640px;
+  margin-bottom: 1rem;
+  line-height: 1.6;
 }
