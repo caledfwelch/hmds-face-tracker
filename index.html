@@ -30,9 +30,12 @@
 
   <!-- ═════════ INTRO SCREEN ═════════ -->
   <section id="intro" aria-labelledby="introTitle">
-    <h1 id="introTitle">Title goes here</h1>
-    <p>Brief intro text goes here. Describe what this project is, how it was made, and what the visitor should expect.</p>
-    <p>Add a second paragraph if you need one, for example a note that the camera is used for tracking and no images are stored.</p>
+    <h1 id="introTitle">Digital Double</h1>
+    <h2>Retaining The Right to Privacy on Social Media</h2>
+    <p>Many social media platforms are implementing AI age and identification verification technology to ensure its users are above a certain age.</p>
+    <p>One of the ways a social media platform can verify a user's identity is by having the user submit a video of them rotating their head. Using a pix2pix model trained on human faces, I've created a (rudimentary!) real-time face generator that attempts to bypass AI age detection technology.</p>
+    <p>The webcam will track the movement of your head using 68 landmarks, then generate a face in the same position in real time to the right. A commonly used AI age detection software called "DeepFace" will try to detect the age of the face, just like how it would on social media.</p>
+    <p>You can learn more about the project by clicking "About" in the top right.</p>
     <button id="startBtn">Start</button>
   </section>
 
