@@ -23,7 +23,7 @@
     <h1 class="page-title">About The Project</h1>
 
     <h2>Training</h2>
-    <p>This project runs on a pix2pix model trained on 2500 images from <a href="https://thispersondoesnotexist.com" target="_blank" rel="noopener noreferrer">thispersondoesnotexist.com</a>. The website, like the name suggests, uses AI (specifically a StyleGAN) to generate unique faces. The project was started in 2019 by Philip Wang. It's trained on millions, if not billions of high quality photos of faces scraped from the internet, so his faces look a lot more real than mine!</p>
+    <p>This project runs on a pix2pix model trained on 2500 images from <a href="https://thispersondoesnotexist.com" target="_blank" rel="noopener noreferrer">thispersondoesnotexist.com</a>. The website, like the name suggests, uses AI (specifically a StyleGAN) to generate unique faces. The project was started in 2019 by Philip Wang. It's trained on 70,000 high quality photos of faces scraped from Flickr, so his faces look a lot more real than mine!</p>
     <p>pix2pix uses two sets of data to train. One set consists of the images of faces, the other set consists of "edges" drawn along the corresponding facial features. Once the model is trained, it can generate a new face from edges. Below is one example of a "pair" used to train the model.</p>
 
     <figure class="figure">
@@ -31,6 +31,19 @@
            alt="A training pair. On the left, a black image with a thin white line drawing of a face: jaw, eyebrows, eyes, nose and lips. On the right, the matching generated photo of a smiling woman with long dark hair.">
       <figcaption>One training pair: the edges drawn along the facial features (left) and the face they were drawn from (right).</figcaption>
     </figure>
+
+    <h2>Privacy</h2>
+    <p>The webcam feed is processed in the browser and is never stored or uploaded anywhere. Any drawings, generated faces, and estimated ages added to the wall are stored in a public database.</p>
+    <p>Any age estimation you may see is only a rough guess made by a face-analysis model trained on a dataset of real photos - it can often be inaccurate!</p>
+
+    <h2>What is this for?</h2>
+    <p>Digital Double is a project for Handmade Datasets, a class taught at NYU Tandon by Aarati Akkapeddi. It focuses on AI systems that are trained on smaller, human-curated datasets.</p>
+
+    <h2>Credits</h2>
+    <p>This Person Does Not Exist - <a href="https://thispersondoesnotexist.com" target="_blank" rel="noopener noreferrer">thispersondoesnotexist.com</a></p>
+    <p>plachert - <a href="https://github.com/plachert/fake-faces-generator/blob/main/README.md" target="_blank" rel="noopener noreferrer">Fake Faces Generator</a></p>
+    <p>Aarati Akkapeddi - <a href="https://github.com/AaratiAkkapeddi/handmadedatasets/tree/main/pix2pixdemo" target="_blank" rel="noopener noreferrer">pix2pix Demo</a></p>
+    <p>vladmandic - <a href="https://github.com/vladmandic/face-api" target="_blank" rel="noopener noreferrer">face-api</a></p>
 
   </main>
 
