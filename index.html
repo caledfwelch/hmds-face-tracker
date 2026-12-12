@@ -34,6 +34,13 @@
     <h2>Retaining The Right to Privacy on Social Media</h2>
     <p>Many social media platforms are implementing AI age and identification verification technology to ensure its users are above a certain age.</p>
     <p>One of the ways a social media platform can verify a user's identity is by having the user submit a video of them rotating their head. Using a pix2pix model trained on human faces, I've created a (rudimentary!) real-time face generator that attempts to bypass AI age detection technology.</p>
+
+    <figure class="figure">
+      <img src="https://about.fb.com/wp-content/uploads/2022/06/03_Video-Submission.jpg?w=1536"
+           alt="An image from Meta detailing the process of verifying a user's identity via a video selfie">
+      <figcaption>Image via Meta: <a href="https://about.fb.com/news/2022/06/new-ways-to-verify-age-on-instagram/" target="_blank" rel="noopener noreferrer">about.fb.com/news/</a></figcaption>
+    </figure>
+    
     <p>The webcam will track the movement of your head using 68 landmarks, then generate a face in the same position in real time to the right. A commonly used AI age detection software called "DeepFace" will try to detect the age of the face, just like how it would on social media.</p>
     <p>You can learn more about the project by clicking "About" in the top right.</p>
     <button id="startBtn">Start</button>
