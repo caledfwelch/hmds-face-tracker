@@ -21,6 +21,14 @@ function makeTile(face) {
   sketchImg.src = face.sketch || '';
 
   tile.append(faceImg, sketchImg);
+
+  if (typeof face.age === 'number') {
+    const badge = document.createElement('span');
+    badge.className = 'tile-age';
+    badge.textContent = 'Age ' + face.age;
+    tile.append(badge);
+  }
+
   return tile;
 }
 
