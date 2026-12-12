@@ -229,3 +229,138 @@ button.ghost:hover { background: var(--blue-soft); }
 @media (prefers-reduced-motion: reduce) {
   .seg > span { transition: none; }
 }
+
+/* ═══════════ Shared: sub-pages (draw, wall) ═══════════ */
+
+a.brand { text-decoration: none; }
+
+.nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+}
+.nav a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn.ghost {
+  background: #fff;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  padding: 0.5rem 1.2rem;
+}
+.btn.ghost:hover { background: var(--blue-soft); }
+.btn:focus-visible {
+  outline: 3px solid var(--blue-soft);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+button:disabled:hover { background: var(--blue); }
+button.ghost:disabled:hover { background: #fff; }
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+.page-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.page-sub {
+  max-width: 640px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Drawing canvas */
+.draw #input canvas {
+  cursor: crosshair;
+  touch-action: none;
+  filter: contrast(110%) brightness(150%);
+}
+
+/* ═══════════ Wall ═══════════ */
+
+.wall-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.tile {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--chip);
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile-sketch {
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: #000;
+}
+.tile:hover .tile-sketch,
+.tile:focus .tile-sketch { opacity: 1; }
+.tile:focus-visible {
+  outline: 3px solid var(--blue-soft);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+/* ═══════════ Main page: secret button ═══════════ */
+
+.secret-row {
+  margin-top: 32px;
+  text-align: center;
+}
+.secret {
+  border-style: dashed;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-sketch { transition: none; }
+}
