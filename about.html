@@ -20,12 +20,18 @@
   </header>
 
   <main class="page prose">
-    <h1 class="page-title">About</h1>
-    <p class="page-sub">A short line that sums up the project goes here.</p>
+    <h1 class="page-title">About The Project</h1>
+    <p class="page-sub">Learn more about the making of Digital Double.</p>
 
-    <h2>header</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <h2>Training</h2>
+    <p>This project runs on a pix2pix model trained on 2500 images from <a href="https://thispersondoesnotexist.com" target="_blank" rel="noopener noreferrer">thispersondoesnotexist.com</a>. The website, like the name suggests, uses AI (specifically a StyleGAN) to generate unique faces. The project was started in 2019 by Philip Wang. It's trained on millions, if not billions of high quality photos of faces scraped from the internet, so his faces look a lot more real than mine!</p>
+    <p>pix2pix uses two sets of data to train. One set consists of the images of faces, the other set consists of "edges" drawn along the corresponding facial features. Once the model is trained, it can generate a new face from edges. Below is one example of a "pair" used to train the model.</p>
+
+    <figure class="figure">
+      <img src="./assets/training-pair.png"
+           alt="A training pair. On the left, a black image with a thin white line drawing of a face: jaw, eyebrows, eyes, nose and lips. On the right, the matching generated photo of a smiling woman with long dark hair.">
+      <figcaption>One training pair: the edges drawn along the facial features (left) and the face they were drawn from (right).</figcaption>
+    </figure>
 
   </main>
 
