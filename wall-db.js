@@ -21,10 +21,12 @@ function requireSetup() {
   }
 }
 
-// Save one face: { face: <jpeg data URL>, sketch: <png data URL> }
-export async function addFace({ face, sketch }) {
+// Save one face: { face: <jpeg data URL>, sketch: <png data URL>, age: <number or null> }
+export async function addFace({ face, sketch, age }) {
   requireSetup();
-  await addDoc(faces, { face, sketch, createdAt: serverTimestamp() });
+  const doc = { face, sketch, createdAt: serverTimestamp() };
+  if (typeof age === 'number' && isFinite(age)) doc.age = Math.round(age);
+  await addDoc(faces, doc);
 }
 
 // Live updates: calls onChange(listOfFaces) every time the wall changes (newest first)
