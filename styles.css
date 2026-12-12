@@ -8,6 +8,8 @@
   --chip: #f1f4f7;
 }
 
+#input canvas { filter: contrast(110%) brightness(150%); }
+
 * { box-sizing: border-box; }
 
 body {
