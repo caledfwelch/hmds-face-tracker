@@ -364,3 +364,18 @@ button.ghost:disabled:hover { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .tile-sketch { transition: none; }
 }
+
+/* ═══════════ Wall: age badge ═══════════ */
+
+.tile-age {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
